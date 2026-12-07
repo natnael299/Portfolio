@@ -3,9 +3,17 @@ import { useTranslation } from "react-i18next";
 import { Download, Mail } from "lucide-react";
 import { profile } from "../../data/portfolio";
 import { SiGithub } from "react-icons/si";
+import { FaInstagram, FaLinkedin } from "react-icons/fa";
 
 export default function Hero() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const language = i18n.resolvedLanguage?.split("-")[0] ?? "fi";
+  const isFinnishCv = language === "fi";
+
+  const selectedCvUrl = isFinnishCv
+    ? profile.finnishCvUrl
+    : profile.englishCvUrl;
 
   return (
     <section className="home-hero" aria-labelledby="home-hero-title">
@@ -39,33 +47,34 @@ export default function Hero() {
           </div>
 
           <div className="home-hero__links" aria-label="Profile and CV links">
-            {profile.email && (
-              <a href={`mailto:${profile.email}`}>
-                <Mail size={18} aria-hidden="true" />
-                <span>{profile.email}</span>
-              </a>
-            )}
+            <a href={`mailto:${profile.email}`}>
+              <Mail size={18} aria-hidden="true" />
+              <span> Email</span>
+            </a>
+            <a href={profile.githubUrl} target="_blank" rel="noreferrer">
+              <SiGithub size={18} aria-hidden="true" />
+              <span> Github</span>
+            </a>
+            <a
+              href={selectedCvUrl}
+              download={
+                isFinnishCv
+                  ? "Natnael_Beyene_IT_CV_FI.pdf"
+                  : "Natnael_Beyene_IT_CV_EN.pdf"
+              }
+            >
+              <Download aria-hidden="true" />
+              <span>CV</span>
+            </a>
+            <a href={profile.linkedInUrl} target="_blank" rel="noreferrer">
+              <FaLinkedin aria-hidden="true" />
+              <span>Ln</span>
+            </a>
 
-            {profile.githubUrl && (
-              <a href={profile.githubUrl} target="_blank" rel="noreferrer">
-                <SiGithub size={18} aria-hidden="true" />
-                <span>{t("home.github")}</span>
-              </a>
-            )}
-
-            {profile.finnishCvUrl && (
-              <a href={profile.finnishCvUrl} download>
-                <Download size={18} aria-hidden="true" />
-                <span>{t("contact.cvFinnish")}</span>
-              </a>
-            )}
-
-            {profile.englishCvUrl && (
-              <a href={profile.englishCvUrl} download>
-                <Download size={18} aria-hidden="true" />
-                <span>{t("contact.cvEnglish")}</span>
-              </a>
-            )}
+            <a href={profile.instaURL} target="_blank" rel="noreferrer">
+              <FaInstagram aria-hidden="true" />
+              <span>IG</span>
+            </a>
           </div>
         </div>
       </div>

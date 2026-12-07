@@ -21,11 +21,13 @@ export type Project = {
 
 export const profile = {
   fullName: "Natnael Beyene",
-  email: "natnael.beyene@gmail.com",
+  email: "natnael.beyene19@gmail.com",
+  phone: "+351452637255",
   githubUrl: "https://github.com/natnael299",
   linkedInUrl: "https://www.linkedin.com/in/natnael-beyene-b253413a4",
-  finnishCvUrl: "../../data/Natnael_Beyene_IT_CV_FI.pdf",
-  englishCvUrl: "../../data/Natnael_Beyene_IT_CV_EN.pdf",
+  finnishCvUrl: "/cv/Natnael_Beyene_IT_CV_FI.pdf",
+  englishCvUrl: "/cv/Natnael_Beyene_IT_CV_EN.pdf",
+  instaURL: "https://www.instagram.com/na7nael2121?evlk=bDEwbnN1NXliMHA3",
   recommenderName: "Kari Backmän",
   recommenderRole: "Benete oy - CEO",
   recommendation: "The kid is good man.",

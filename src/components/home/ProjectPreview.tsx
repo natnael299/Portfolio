@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { projects } from "./portfolio.ts";
+import { projects } from "../../data/portfolio.ts";
 import "../../css/ProjectPreview.css";
 
 export default function ProjectPreview() {

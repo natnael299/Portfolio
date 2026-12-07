@@ -1,8 +1,11 @@
 import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "../context/theme";
+import { Moon, Sun } from "lucide-react";
 
 function Header() {
   const { t, i18n } = useTranslation();
+  const { theme, toggleTheme } = useTheme();
 
   // handles language change
   const changeLanguage = (language: string) => {
@@ -57,6 +60,25 @@ function Header() {
             </button>
           ))}
         </div>
+
+        {/** Theme toggle button */}
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={
+            theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+          }
+          title={
+            theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+          }
+        >
+          {theme === "light" ? (
+            <Moon aria-hidden="true" />
+          ) : (
+            <Sun aria-hidden="true" />
+          )}
+        </button>
       </div>
     </header>
   );

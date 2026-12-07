@@ -1,0 +1,208 @@
+.projects-showcase {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  background: var(--color-surface-muted);
+}
+
+.projects-showcase__layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.7fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.projects-showcase__intro h2 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+.projects-showcase__intro > p {
+  max-width: 24rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-ink-muted);
+}
+
+.projects-showcase__list {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.projects-showcase__item {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.projects-showcase__item:hover {
+  border-color: var(--color-forest);
+  transform: translateX(3px);
+}
+
+.projects-showcase__item.is-active {
+  border-color: var(--color-forest);
+  color: white;
+  background: var(--color-forest);
+}
+
+.projects-showcase__number {
+  color: var(--color-forest);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.projects-showcase__item.is-active .projects-showcase__number {
+  color: var(--color-lime);
+}
+
+.projects-showcase__item-text {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.projects-showcase__item-text strong {
+  font-size: 0.98rem;
+}
+
+.projects-showcase__item-text > span {
+  color: var(--color-ink-muted);
+  font-size: 0.82rem;
+}
+
+.projects-showcase__item.is-active .projects-showcase__item-text > span {
+  color: rgb(255 255 255 / 78%);
+}
+
+.projects-showcase__all-link,
+.projects-showcase__links a {
+  color: var(--color-forest);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.projects-showcase__all-link:hover,
+.projects-showcase__links a:hover {
+  color: var(--color-forest-dark);
+}
+
+.projects-showcase__preview {
+  min-width: 0;
+}
+
+.projects-showcase__laptop {
+  padding: 0.7rem 0.7rem 0.55rem;
+  border: 1px solid #3b4540;
+  border-radius: 1rem 1rem 0.5rem 0.5rem;
+  background: #17211c;
+  box-shadow: 0 1.5rem 3rem rgb(23 36 29 / 18%);
+}
+
+.projects-showcase__screen {
+  display: grid;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  place-items: center;
+  border-radius: 0.4rem;
+  background: white;
+}
+
+.projects-showcase__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: project-screen-in 220ms ease both;
+}
+
+.projects-showcase__image-placeholder {
+  padding: 2rem;
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.projects-showcase__laptop-base {
+  width: 106%;
+  height: 0.7rem;
+  margin-inline: -3%;
+  border-radius: 0 0 55% 55%;
+  background: linear-gradient(#cfd3cf, #8b918c);
+  box-shadow: 0 0.5rem 0.9rem rgb(23 36 29 / 18%);
+}
+
+.projects-showcase__details {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.4rem;
+}
+
+.projects-showcase__details h3 {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.projects-showcase__details > p {
+  color: var(--color-ink-muted);
+}
+
+.projects-showcase__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.projects-showcase__empty {
+  display: grid;
+  min-height: 12rem;
+  place-items: center;
+  padding: 2rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+@keyframes project-screen-in {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 800px) {
+  .projects-showcase__layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .projects-showcase__intro > p {
+    max-width: 38rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-showcase__item {
+    transition: none;
+  }
+
+  .projects-showcase__item:hover {
+    transform: none;
+  }
+
+  .projects-showcase__screen img {
+    animation: none;
+  }
+}

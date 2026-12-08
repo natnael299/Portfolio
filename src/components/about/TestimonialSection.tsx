@@ -4,8 +4,6 @@ import "../../css/Testimony.css";
 
 export default function TestimonialSection() {
   const { t } = useTranslation();
-  const name = profile.recommenderName || t("about.recommenderNamePlaceholder");
-  const role = profile.recommenderRole || t("about.recommenderRolePlaceholder");
 
   return (
     <section
@@ -16,9 +14,9 @@ export default function TestimonialSection() {
         <img
           className="testimonial-section__photo"
           src={
-            profile.recommenderPhoto || "/images/testimonial-placeholder.png"
+            profile?.recommenderPhoto || "/images/testimonial-placeholder.png"
           }
-          alt={`${name} — ${role}`}
+          alt={`${profile?.recommenderName} - ${profile?.recommenderName}`}
         />
       </div>
 
@@ -31,8 +29,9 @@ export default function TestimonialSection() {
         <blockquote>{profile.recommendation}</blockquote>
 
         <div className="testimonial-section__attribution">
-          <strong>{name}</strong>
-          <span>{role}</span>
+          <strong>{profile?.recommenderName}</strong>
+          <span>{profile?.recommenderEmail}</span>
+          <span>{profile?.recommenderRole}</span>
         </div>
       </div>
     </section>
